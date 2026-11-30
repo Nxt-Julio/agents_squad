@@ -17,8 +17,14 @@ Formato:
 
 <!-- entradas abaixo -->
 
+## 2026-11-30 — 2026-11-30-151732 — Demonstração estática do RENAVE
 
-
+- Pedido: pôr no repositório, de forma separada, as telas da ideia RENAVE (estoque, nova entrada, veículo, venda, pendências), só para demonstrar; depois, levar ao main pelo squad.
+- Feito: [FRONT] pasta nova `public_html/demo-renave/` (5 HTML, `assets/demo.css`, `assets/demo.js`, `LEIA-ME.md`); [BACK] N/A. Nenhum arquivo existente alterado, sem migration.
+- PR/SHA: sem PR (gh sem login; merge local `--no-ff` pela worktree `D:/prosystem-wt-despachante`) / 80f0f6d
+- Problemas: as telas já estavam escritas quando o run começou, então os steps 03, 04, 09, 10 e 11 foram feitos pelo orquestrador na conversa (aceite, revisão e QA foram subagentes). A revisão reprovou: entre 761 e ~830 px o menu ficava com 256 px e o conteúdo descia para baixo dele.
+- Como resolveu: ponto de quebra do CSS de 760 para 840 px (o conteúdo desce de linha até 832 px); medido em 768, 800, 840, 841, 860 e 1280 px no aceite do ciclo 2. Deploy em ~3,5 min; `SOURCE_COMMIT` conferido por SSH (sem `COOLIFY_TOKEN`).
+- Aprendizado: layout com `flex-wrap` precisa do ponto de quebra acima da soma das bases (menu + conteúdo), senão sobra uma faixa de larguras quebrada; medir em 768 px. `/pasta` sem barra redireciona em HTTP (o Cloudflare devolve ao HTTPS): divulgar com a barra final.
 
 
 ## 2026-11-27 — 2026-11-27-152311 — Suprimentos: cadastros de Categoria e Marca
