@@ -17,6 +17,15 @@ Formato:
 
 <!-- entradas abaixo -->
 
+## 2026-12-01 — 2026-12-01-090556 — Tela de alertas por empresa
+
+- Pedido: tela para o admin criar alertas para uma ou mais empresas, configurando sistemas, público (ex.: só quem fez vistoria) e por quantos dias aparece; o aviso do Detran entra como um desses alertas. Respostas: ECV, Placas e Gestão PRO; só superadmin cria; confirmação no banco com lista; repetição mensal ou por período.
+- Feito: [BACK] `app/alertas.php` (alr_*), `tools/alertas.sql` (3 tabelas em servicos + semente `detran_boleto`), `GESTAOPRO/modulos/ajax_alertas.php`, `public_html/alertas_confirmar.php`; `app/aviso_detran.php` removido. [FRONT] `GESTAOPRO/modulos/alertas.php`, link "Alertas" no menu de superadmin, `assets/js/alertas-usuario.js`, `window.PS_ALERTAS` nos três headers.
+- PR/SHA: sem PR (merge local --no-ff) / f1e9608
+- Problemas: nenhuma reprovação. No smoke logo depois do deploy, o ajax e o JS novos deram 404/504 porque o container antigo ainda atendia.
+- Como resolveu: repetir o smoke depois que o container antigo saiu: 401 sem sessão, 405 em GET, JS 200.
+- Aprendizado: com aprovação explícita do step 08, `coolify_db.sh backup` e o `psql` da migration por SSH passaram no classificador desta vez. Arquivo novo dando 404 logo após o deploy pode ser só a troca de container: conferir `docker ps` antes de investigar.
+
 ## 2026-12-01 — 2026-12-01-073611 — Aviso mensal do boleto do Detran no ECV
 
 - Pedido: avisar os usuários do ECV que fazem vistoria, todo dia 01, de enviar o relatório do Detran; depois o usuário trocou "relatório" por "boleto do Detran" e pediu confirmação após o "Ciente". Tela de envio fica para depois.
