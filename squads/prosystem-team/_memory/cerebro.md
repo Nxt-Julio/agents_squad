@@ -17,6 +17,16 @@ Formato:
 
 <!-- entradas abaixo -->
 
+## 2026-11-30 — 2026-11-30-205422 — Painel e simulação na demonstração RENAVE
+
+- Pedido: "mais coisas para agradar os olhos de quem vê, funcionalidade - dashboards, coisas nesse gênero" na demonstração RENAVE.
+- Feito: [FRONT] `index.html` novo (Painel), `estoque.html` (antigo index), demais páginas controladas pelo `assets/demo.js` reescrito, `demo.css` com tema escuro e componentes de gráfico, `LEIA-ME.md` com roteiro; [BACK] N/A. Sem migration.
+- PR/SHA: sem PR (gh sem login; merge local `--no-ff` pela worktree `D:/prosystem-wt-despachante`) / e7cb65c
+- Problemas: a revisão reprovou o ciclo 1 com 5 achados (venda contada em dobro no clique duplo; página restaurada pelo botão Voltar com estado velho; dica do gráfico sumindo no toque; estado inválido no sessionStorage derrubando a página e entrando sem escape; `?placa=` desconhecida abrindo outro veículo) e o ciclo 2 com 1 (contador sem teto gerando milhares de linhas de grade). O QA achou ainda que `hidden` não escondia o botão porque `.btn{display:inline-flex}` vence o atributo.
+- Como resolveu: guarda + `disabled` nos botões que gravam; `pageshow` com `persisted` recarrega; `pointerleave` só esconde para mouse; `validar()` filtra e normaliza tudo que vem do sessionStorage; tela "Veículo não encontrado"; teto de 999 e passo de grade proporcional; `[hidden]{display:none!important}`.
+- Aprendizado: estado guardado no navegador é entrada não confiável, valide ao carregar e tenha um botão de reinício que apareça mesmo se o resto falhar; todo botão que grava precisa de guarda contra clique duplo; `hidden` precisa de regra CSS quando o elemento tem `display` próprio; aceite, revisão e QA rodaram em paralelo sobre o mesmo diff e isso funcionou, mas as correções precisam esperar o QA terminar para não mudar o arquivo no meio do teste.
+
+
 ## 2026-11-30 — 2026-11-30-151732 — Demonstração estática do RENAVE
 
 - Pedido: pôr no repositório, de forma separada, as telas da ideia RENAVE (estoque, nova entrada, veículo, venda, pendências), só para demonstrar; depois, levar ao main pelo squad.
