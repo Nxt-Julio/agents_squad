@@ -17,6 +17,15 @@ Formato:
 
 <!-- entradas abaixo -->
 
+## 2026-12-01 — 2026-12-01-073611 — Aviso mensal do boleto do Detran no ECV
+
+- Pedido: avisar os usuários do ECV que fazem vistoria, todo dia 01, de enviar o relatório do Detran; depois o usuário trocou "relatório" por "boleto do Detran" e pediu confirmação após o "Ciente". Tela de envio fica para depois.
+- Feito: [BACK] `app/aviso_detran.php` (período, quem faz vistoria); [FRONT] faixa + janela no `ECV/modulos/paginas/user/header.php`. Sem migration.
+- PR/SHA: sem PR (gh sem login; merge local pela worktree `D:/prosystem-wt-despachante`) / 3ebf978 e d26943b
+- Problemas: SSH ao servidor negado pela sessão e sem `COOLIFY_TOKEN`; o `last-modified` do `/healthz` não muda entre deploys (camada do Docker em cache), então não serve para detectar container novo.
+- Como resolveu: conferência local (lint + script em Node); deploy conferido pelo usuário no navegador.
+- Aprendizado: sem SSH nem token não há como a sessão confirmar o SHA em produção; pedir ao usuário.
+
 ## 2026-11-30 — 2026-11-30-205422 — Painel e simulação na demonstração RENAVE
 
 - Pedido: "mais coisas para agradar os olhos de quem vê, funcionalidade - dashboards, coisas nesse gênero" na demonstração RENAVE.
