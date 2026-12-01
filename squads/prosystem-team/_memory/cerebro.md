@@ -17,6 +17,15 @@ Formato:
 
 <!-- entradas abaixo -->
 
+## 2026-12-01 — 2026-12-01-134139 — Simulador de Taxas removido dos dashboards
+
+- Pedido: ocultar o painel de simulador de taxas (ECV), que não é usado, e ajustar os dashboards.
+- Feito: [BACK] N/A. [FRONT] `ECV/modulos/paginas/user/dashboard.php` e `GESTAOPRO/modulos/dashboard.php`: saiu o HTML, o CSS e o JS da calculadora; no ECV os indicadores ocupam a largura inteira (classe `kpi-grid`, 7 numa linha a partir de 1600 px); no Gestão PRO o cartão da Margem virou item direto da `grid-main` e estica na altura do gráfico.
+- PR/SHA: sem PR (merge local --no-ff) / a5c83ee
+- Problemas: nenhum.
+- Como resolveu: n/a.
+- Aprendizado: no Gestão PRO o `formatBRL` ficava dentro do bloco da calculadora mas o eixo do gráfico de fluxo usa; ao tirar um painel, procurar quem mais usa os auxiliares dele. Checagem barata de tela sem PHP: trocar as tags PHP dos blocos `<script>` por `0` e compilar com `vm.Script` do Node.
+
 ## 2026-12-01 — 2026-12-01-090556 — Tela de alertas por empresa
 
 - Pedido: tela para o admin criar alertas para uma ou mais empresas, configurando sistemas, público (ex.: só quem fez vistoria) e por quantos dias aparece; o aviso do Detran entra como um desses alertas. Respostas: ECV, Placas e Gestão PRO; só superadmin cria; confirmação no banco com lista; repetição mensal ou por período.
