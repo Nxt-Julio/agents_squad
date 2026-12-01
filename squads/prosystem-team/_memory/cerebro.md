@@ -17,6 +17,15 @@ Formato:
 
 <!-- entradas abaixo -->
 
+## 2026-12-01 — 2026-12-01-141946 — Página Resumo de Taxas removida
+
+- Pedido: remover também a página `resumo_taxas.php`, que não tinha link em nenhuma tela.
+- Feito: [BACK] N/A. [FRONT] `public_html/GESTAOPRO/modulos/resumo_taxas.php` apagado.
+- PR/SHA: sem PR (merge local --no-ff) / 73f2b95
+- Problemas: nenhum.
+- Como resolveu: n/a.
+- Aprendizado: nenhum.
+
 ## 2026-12-01 — 2026-12-01-134139 — Simulador de Taxas removido dos dashboards
 
 - Pedido: ocultar o painel de simulador de taxas (ECV), que não é usado, e ajustar os dashboards.
