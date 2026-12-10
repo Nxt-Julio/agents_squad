@@ -17,6 +17,15 @@ Formato:
 
 <!-- entradas abaixo -->
 
+## 2026-12-10 — 2026-12-10-135337 — Autorização de Cortesia
+
+- Pedido: tela para liberar forma de pagamento que precisa de autorização (Cortesia); superadmin não precisa pedir.
+- Feito: [BACK] `app/cortesia_autorizacao.php` (pedido, registro direto, aprovar, rejeitar); ações `admin_aprovar_cortesia`/`admin_rejeitar_cortesia` no Gestão PRO; ramo de cortesia nos três `registrar_pagamento`; Nova Vistoria (ECV/Placas) gera pedido; baixa em massa e edição bloqueiam Cortesia. [FRONT] `autorizacoes.php` refeita com o tema, item de menu com contador, rótulo do botão nos três modais, campo de motivo no modal do Placas e na Nova Vistoria.
+- PR/SHA: sem PR (merge local --no-ff) / b89a70d
+- Problemas: a tela antiga existia mas não funcionava (fora do menu, ações inexistentes); modal mostrava o pedido como pago (pedidos em dobro). Revisão: admin podia mudar o valor de Cortesia aprovada; log dentro da transação; slug do Placas não reconhecido.
+- Como resolveu: correções no mesmo ciclo; smoke real 35/35 com ROLLBACK; pós-deploy sem 500.
+- Aprendizado: log em `system_logs` sempre depois do commit; para reconhecer forma de pagamento gravada como id ou slug usar `cort_valor_e_cortesia`.
+
 ## 2026-12-01 — 2026-12-01-141946 — Página Resumo de Taxas removida
 
 - Pedido: remover também a página `resumo_taxas.php`, que não tinha link em nenhuma tela.
