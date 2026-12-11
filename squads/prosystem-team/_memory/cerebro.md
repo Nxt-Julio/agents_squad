@@ -17,6 +17,15 @@ Formato:
 
 <!-- entradas abaixo -->
 
+## 2026-12-11 — 2026-12-11-085454 — Demo RENAVE: funções e estilo ProSystem
+
+- Pedido: levar para `public_html/demo-renave/` as funções do sistema de referência RENAVE Fácil (levantadas no Chrome só por leitura); no step 08, "ajuste o visual do front do mesmo jeito que a print" e um estilo ProSystem.
+- Feito: [FRONT] `assets/demo.js` (núcleo, `window.DemoRenave`), `assets/demo-telas.js` (13 telas novas, 6 ampliadas), `assets/demo.css` (três estilos: ProSystem padrão, Claro, Escuro; menu recolhível). Estado `demoRenave.v3` com `validar()` e `proxFilial`. Créditos ligados ao fluxo (entrada consome, compra/transferência somam, venda respeita bloqueio de saída). Assets `?v=4`. Sem BACK, sem migration.
+- PR/SHA: sem PR (gh sem login; merge local --no-ff) / 83731a1 (commit 9522bb6)
+- Problemas: (1) revisão v1 reprovou: excluir filial jogava o histórico para a Matriz; (2) step 08 pediu o visual ProSystem depois da aprovação do conteúdo; (3) no `brain-record`, o QA de ciclo 2 ficou na pasta `v2/` mas revisa a `v3/` (nome de pasta confuso, sem efeito no código).
+- Como resolveu: (1) regra nova no núcleo: excluir filial não move histórico, com correção nas duas partes (a) e (b) e nova rodada de revisão aprovada; (2) ajuste visual como v3, passando por aceite, revisão e QA antes do merge; (3) sem ação.
+- Aprendizado: exclusão de entidade com histórico financeiro nunca pode reatribuir o histórico a outra entidade (aqui, a Matriz); e cache do Cloudflare obriga subir `?v=` a cada mudança de CSS/JS. Ajuste visual pedido no step 08 precisa voltar ao ciclo completo (aceite, revisão, QA) antes do merge.
+
 ## 2026-12-10 — 2026-12-10-135337 — Autorização de Cortesia
 
 - Pedido: tela para liberar forma de pagamento que precisa de autorização (Cortesia); superadmin não precisa pedir.
